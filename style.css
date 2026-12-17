@@ -367,16 +367,24 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
    ------------------------------------------------------------ */
 .productos-encabezado { max-width:620px; margin:0 auto 30px }
 
-.productos-encabezado .eyebrow {
+.productos-encabezado  {
   display:block;
-  font-size:11px; letter-spacing:2.6px;
+  font-size:150px; letter-spacing:2.6px;
   margin-bottom:10px;
 }
+
+.eyebrow {
+  display:block;
+  font-size:38px; letter-spacing:2.6px;
+  margin-bottom:10px;
+}
+
 .productos .productos-encabezado h2 {
-  font-size:clamp(42px, 5.8vw, 78px);
+  font-size:clamp(50px, 7vw, 92px);
+  font-family:'Merriweather', serif;
   line-height:1.05;
-  letter-spacing:-1.5px;
-  font-weight:700;
+  letter-spacing:-4px;
+  font-weight:900;
   margin:0;
   /* Las letras se mecen girando: sin aire abajo, las que bajan se
      verían cortadas contra el párrafo. */
@@ -429,6 +437,7 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
   }
 }
 .productos-encabezado .txt-p {
+  font-family:'Epilogue', sans-serif;
   font-size:15.5px;
   line-height:1.6;
   margin:12px auto 0;
@@ -553,8 +562,23 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 
 @media (max-width:640px) {
   .productos-encabezado { margin-bottom:22px }
-  .productos .productos-encabezado h2 { letter-spacing:-1px }
+  .productos-encabezado .eyebrow {
+    font-size:18px;
+    letter-spacing:1.8px;
+  }
+  .productos .productos-encabezado h2 {
+    font-size:clamp(44px, 11vw, 64px);
+    letter-spacing:-2.5px;
+  }
   .productos-encabezado .txt-p { font-size:14.5px }
+  .promo-texto .eyebrow {
+    font-size:18px;
+    letter-spacing:1.8px;
+  }
+  .promo-texto h2 {
+    font-size:clamp(44px, 11vw, 64px);
+    letter-spacing:-2.5px;
+  }
   .filtros {
     gap:10px; padding:10px;
     border-radius:14px;
@@ -782,12 +806,19 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 
 .promo-inner { position:relative; z-index:1; display:flex; align-items:center; gap:60px; padding:0 30px; flex-wrap:wrap }
 .promo-texto { flex:1 1 380px }
+.promo-texto .eyebrow {
+  font-family:'Poppins', sans-serif;
+  font-size:38px;
+  letter-spacing:2.6px;
+}
 .promo-texto h2 {
-  font-size: clamp(50px, 4.9vw, 60px);
+  font-family:'Merriweather', serif;
+  font-size:clamp(50px, 7vw, 92px);
   text-transform:uppercase;
-  line-height:1.3em;
+  line-height:1.05;
   color:var(--titulo);
-  font-weight:700;
+  font-weight:900;
+  letter-spacing:-4px;
 }
 .promo-texto p {
   font-size:24px;
@@ -852,13 +883,39 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
    ============================================================ */
 .referencias { padding:100px 0; background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(236,214,209,0.34) 100%), var(--nude) }
 .referencias-content { text-align:center }
+.referencias-content h2 {
+  font-family:'Merriweather', serif;
+  font-size:clamp(50px, 7vw, 92px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-4px;
+  text-transform:uppercase;
+}
+
+.referencias-marquee {
+  max-width:760px;
+  margin:0 auto 44px;
+  padding:0 20px;
+  overflow:hidden;
+}
+
+.referencias-track {
+  display:flex;
+  width:max-content;
+  animation:marcas-deslizar 36s linear infinite;
+}
+.referencias-marquee:hover .referencias-track { animation-play-state:paused }
 
 .referencias-group {
   display:grid;
-  grid-template-columns:repeat(3, 1fr);
+  grid-template-columns:repeat(3, minmax(0, 1fr));
   gap:18px;
-  max-width:760px; margin:0 auto 44px;
-  padding:0 20px;
+  width:max(420px, min(720px, calc(100vw - 128px)));
+  flex:none;
+}
+
+@keyframes marcas-deslizar {
+  to { transform:translateX(-50%) }
 }
 
 .referencia-card {
@@ -889,8 +946,19 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 .referencias-group .referencia-card:nth-child(3) { --escala:0.92 }
 
 @media (max-width:640px) {
-  .referencias-group { grid-template-columns:repeat(2, 1fr); gap:12px }
+  .referencias-content h2 {
+    font-size:clamp(44px, 11vw, 64px);
+    letter-spacing:-2.5px;
+  }
+  .referencias-group { gap:12px }
   .referencia-card { height:100px; padding:14px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .referencias-marquee { overflow:visible }
+  .referencias-track { width:100%; animation:none }
+  .referencias-group { width:100%; flex:1 1 auto; gap:12px }
+  .referencias-group[aria-hidden="true"] { display:none }
 }
 
 /* ============================================================
