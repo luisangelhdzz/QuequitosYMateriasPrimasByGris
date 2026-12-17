@@ -248,10 +248,10 @@ function productoCardHTML(p) {
     : formatoPrecio(p.precio);
 
   const botonComprar = !p.disponible
-    ? `<button type="button" class="comprar-card" disabled>Agotado</button>`
+    ? `<button type="button" class="comprar-card comprar-card--agotado" disabled aria-label="Producto agotado">Agotado</button>`
     : tieneOpciones
-      ? `<button type="button" class="comprar-card" data-abrir-opciones="${esc(p.id)}">Comprar</button>`
-      : `<button type="button" class="comprar-card" data-agregar-directo="${esc(p.id)}">Comprar</button>`;
+      ? `<button type="button" class="comprar-card" data-abrir-opciones="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} al carrito">${ICONO_CARRITO}</button>`
+      : `<button type="button" class="comprar-card" data-agregar-directo="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} al carrito">${ICONO_CARRITO}</button>`;
 
   const insignia = (tieneOpciones && enCarrito)
     ? `<span class="producto-insignia">${enCarrito}</span>` : "";

@@ -689,17 +689,18 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 /* ---------- Texto ---------- */
 .producto-info {
   display:flex; flex-direction:column;
+  font-family:Arial, sans-serif;
   padding:16px;
   flex:1;
 }
 
 .producto-categoria {
-  display:block; font-size:10.5px; text-transform:uppercase;
-  letter-spacing:1.3px; color:#111111; font-weight:700; margin-bottom:5px;
+  display:block; font-size:11.5px; text-transform:uppercase;
+  letter-spacing:.8px; color:#111111; font-weight:400; text-transform:capitalize; margin-bottom:5px;
 }
 
 .producto-card h3 {
-  font-size:16px; color:#111111; font-weight:800; letter-spacing:.35px;
+  font-family:Arial, sans-serif; font-size:17px; color:#111111; font-weight:400; letter-spacing:.35px; text-transform:capitalize;
   margin:0 0 8px; line-height:1.3;
 }
 
@@ -715,26 +716,26 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 }
 .producto-precio {
   display:flex; align-items:baseline; gap:5px; flex-wrap:wrap;
-  font-family:'Epilogue','Merriweather', serif;
-  font-size:18px; font-weight:800; color:#111111; letter-spacing:.35px;
+  font-family:Arial, sans-serif;
+  font-size:19px; font-weight:400; color:#111111; letter-spacing:.35px;
 }
 .producto-precio i {
   font-family:'Poppins', sans-serif; font-style:normal;
-  font-size:11.5px; font-weight:700; color:#111111;
+  font-size:12px; font-weight:400; color:#111111;
 }
 .precio-desde {
   font-family:'Poppins', sans-serif;
-  font-size:9.5px; font-weight:700; color:#111111;
+  font-size:9.5px; font-weight:400; color:#111111; text-transform:capitalize;
   text-transform:uppercase; letter-spacing:1px; margin-right:1px;
 }
 
 /* Comprar dentro del pie derecho de cada tarjeta */
 .comprar-card {
-  min-width:118px; height:48px; flex-shrink:0;
+  min-width:54px; width:54px; height:48px; flex-shrink:0;
   display:inline-flex; align-items:center; justify-content:center;
-  padding:0 18px; border:none; border-radius:10px;
+  padding:0; border:none; border-radius:10px;
   background:#d94f67; color:#fff;
-  font-family:'Poppins', sans-serif; font-size:14px; font-weight:800;
+  font-family:'Poppins', sans-serif; font-size:14px; font-weight:800; text-align:center; line-height:1.1;
   cursor:pointer;
   box-shadow:none;
   transition:transform .2s, background-color .2s;
@@ -742,7 +743,8 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 .comprar-card:hover { background:#bd3d57; transform:translateY(-2px); box-shadow:none }
 .comprar-card:active { transform:translateY(0) }
 .comprar-card:disabled { background:var(--rosa-polvo); color:var(--titulo); cursor:not-allowed; box-shadow:none }
-
+.comprar-card .icono-mini { width:24px; height:24px }
+.comprar-card--agotado { width:auto; min-width:44px; padding:0 6px; font-size:9px }
 .productos-content #ver-mas { display:inline-block; margin:36px auto 0; text-align:center }
 /* El !important de arriba se quitó: impedía esconder el botón al filtrar.
    Ahora se oculta con el atributo hidden, que sí gana. */
@@ -761,10 +763,10 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 
   .producto-card { border-radius:14px }
   .producto-info { padding:24px 11px 12px }
-  .producto-card h3 { font-size:13.5px; margin-bottom:6px }
-  .producto-categoria { font-size:9px; letter-spacing:1px; margin-bottom:4px }
-  .producto-precio { font-size:15px; gap:3px }
-  .producto-precio i { font-size:10px }
+  .producto-card h3 { font-size:14.5px; margin-bottom:6px }
+  .producto-categoria { font-size:10px; letter-spacing:1px; margin-bottom:4px }
+  .producto-precio { font-size:16px; gap:3px }
+  .producto-precio i { font-size:11px }
   .precio-desde { font-size:8.5px; letter-spacing:.6px }
 
   .pastilla { bottom:-15px; min-height:30px; padding:0 11px; font-size:10.5px; gap:5px }
@@ -777,7 +779,9 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
   .producto-pie { gap:6px }
   .producto-precio { min-width:0; max-width:58px }
   .producto-precio i { white-space:nowrap }
-  .comprar-card { min-width:72px; max-width:72px; height:38px; padding:0 7px; font-size:11.5px }
+  .comprar-card { min-width:44px; max-width:44px; width:44px; height:38px; padding:0 }
+  .comprar-card .icono-mini { width:21px; height:21px }
+  .comprar-card .icono-mini { width:21px; height:21px }
   .producto-insignia { min-width:21px; height:21px; font-size:11px; top:7px; right:7px }
 }
 
