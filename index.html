@@ -32,7 +32,7 @@
        OJO: disponibilidad.json NO lleva versión. El script lo pide con
        cache:"no-store" justamente para que marcar un producto como agotado
        se vea de inmediato sin tener que tocar este archivo. -->
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
 
@@ -238,18 +238,6 @@
        Todo el comportamiento vive en script.js.
        ============================================================ -->
 
-  <!-- Botón flotante con el contador de artículos -->
-  <button type="button" class="boton-carrito" id="botonCarrito" aria-label="Ver carrito">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 6h15l-1.7 9.4a2 2 0 0 1-2 1.6H9.5a2 2 0 0 1-2-1.7L5.6 3.9A1 1 0 0 0 4.6 3H2"
-            fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="10" cy="20" r="1.4" fill="currentColor"/>
-      <circle cx="18" cy="20" r="1.4" fill="currentColor"/>
-    </svg>
-    <span class="carrito-contador" id="carritoContador">0</span>
-  </button>
-
   <!-- Fondo oscuro detrás del panel -->
   <div class="fondo-carrito" id="fondoCarrito"></div>
 
@@ -299,8 +287,8 @@
     </div>
   </div>
 
-  <script src="config.js?v=12"></script>
-  <script src="productos.js?v=12"></script>
-  <script src="script.js?v=12"></script>
+  <script src="config.js?v=20"></script>
+  <script src="productos.js?v=20"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

@@ -689,17 +689,17 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 /* ---------- Texto ---------- */
 .producto-info {
   display:flex; flex-direction:column;
-  padding:28px 16px 16px;       /* el 28 de arriba deja lugar a la pastilla */
+  padding:16px;
   flex:1;
 }
 
 .producto-categoria {
   display:block; font-size:10.5px; text-transform:uppercase;
-  letter-spacing:1.3px; color:var(--texto-suave); margin-bottom:5px;
+  letter-spacing:1.3px; color:#111111; font-weight:700; margin-bottom:5px;
 }
 
 .producto-card h3 {
-  font-size:16px; color:var(--titulo);
+  font-size:16px; color:#111111; font-weight:800; letter-spacing:.35px;
   margin:0 0 8px; line-height:1.3;
 }
 
@@ -716,28 +716,32 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 .producto-precio {
   display:flex; align-items:baseline; gap:5px; flex-wrap:wrap;
   font-family:'Epilogue','Merriweather', serif;
-  font-size:18px; font-weight:500; color:var(--vino);
+  font-size:18px; font-weight:800; color:#111111; letter-spacing:.35px;
 }
 .producto-precio i {
   font-family:'Poppins', sans-serif; font-style:normal;
-  font-size:11.5px; font-weight:300; color:var(--texto-suave);
+  font-size:11.5px; font-weight:700; color:#111111;
 }
 .precio-desde {
   font-family:'Poppins', sans-serif;
-  font-size:9.5px; font-weight:400; color:var(--texto-suave);
+  font-size:9.5px; font-weight:700; color:#111111;
   text-transform:uppercase; letter-spacing:1px; margin-right:1px;
 }
 
-/* Botón chico de WhatsApp: reemplaza al enlace de texto que iba debajo */
-.btn-wa {
-  width:32px; height:32px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  border-radius:50%; border:1px solid var(--linea);
-  color:#3f9e5f; background:var(--blanco);
-  transition:background-color .2s, color .2s, border-color .2s;
+/* Comprar dentro del pie derecho de cada tarjeta */
+.comprar-card {
+  min-width:118px; height:48px; flex-shrink:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:0 18px; border:none; border-radius:10px;
+  background:#d94f67; color:#fff;
+  font-family:'Poppins', sans-serif; font-size:14px; font-weight:800;
+  cursor:pointer;
+  box-shadow:none;
+  transition:transform .2s, background-color .2s;
 }
-.btn-wa svg { width:17px; height:17px }
-.btn-wa:hover { background:#3f9e5f; color:#fff; border-color:#3f9e5f }
+.comprar-card:hover { background:#bd3d57; transform:translateY(-2px); box-shadow:none }
+.comprar-card:active { transform:translateY(0) }
+.comprar-card:disabled { background:var(--rosa-polvo); color:var(--titulo); cursor:not-allowed; box-shadow:none }
 
 .productos-content #ver-mas { display:inline-block; margin:36px auto 0; text-align:center }
 /* El !important de arriba se quitó: impedía esconder el botón al filtrar.
@@ -770,8 +774,10 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
   .pastilla--contador span { min-width:16px; font-size:12px }
   .pastilla--agotado { font-size:9px; letter-spacing:.8px }
 
-  .btn-wa { width:28px; height:28px }
-  .btn-wa svg { width:15px; height:15px }
+  .producto-pie { gap:6px }
+  .producto-precio { min-width:0; max-width:58px }
+  .producto-precio i { white-space:nowrap }
+  .comprar-card { min-width:72px; max-width:72px; height:38px; padding:0 7px; font-size:11.5px }
   .producto-insignia { min-width:21px; height:21px; font-size:11px; top:7px; right:7px }
 }
 
@@ -1153,15 +1159,18 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
    ============================================================ */
 .boton-carrito {
   position:fixed; right:22px; bottom:22px; z-index:60;
-  width:58px; height:58px; border-radius:50%;
-  border:none; cursor:pointer;
-  background:var(--vino); color:var(--crema);
+  min-width:132px; height:54px; padding:0 22px; border-radius:12px;
+  border:2px solid #fff; cursor:pointer;
+  background:#d94f67; color:#fff;
   display:flex; align-items:center; justify-content:center;
-  box-shadow:0 12px 28px rgba(124,86,81,.32);
+  gap:8px;
+  font-family:'Poppins', sans-serif; font-size:15px; font-weight:700;
+  letter-spacing:.2px;
+  box-shadow:0 12px 28px rgba(217,79,103,.38);
   transition:transform .25s, background-color .25s, box-shadow .25s;
 }
-.boton-carrito:hover { background:var(--titulo); transform:translateY(-3px) }
-.boton-carrito svg { width:25px; height:25px }
+.boton-carrito:hover { background:#bd3d57; transform:translateY(-3px); box-shadow:0 16px 32px rgba(217,79,103,.44) }
+.boton-carrito:active { transform:translateY(-1px) }
 
 .carrito-contador {
   position:absolute; top:-4px; right:-4px;
@@ -1424,8 +1433,7 @@ body.sin-scroll { overflow:hidden }
   .producto-colores { gap:4px; margin-bottom:8px }
   .punto-color { width:10px; height:10px }
 
-  .boton-carrito { width:52px; height:52px; right:16px; bottom:16px }
-  .boton-carrito svg { width:22px; height:22px }
+  .boton-carrito { min-width:118px; height:50px; right:16px; bottom:16px; padding:0 18px; font-size:14px }
 
   .panel-carrito { width:100% }
   .carrito-lista { padding:14px 18px }

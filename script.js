@@ -247,28 +247,11 @@ function productoCardHTML(p) {
     ? `<span class="precio-desde">Desde</span>${formatoPrecio(p.precio)}`
     : formatoPrecio(p.precio);
 
-  /* --- La pastilla que flota sobre la foto --- */
-  let pastilla;
-  if (!p.disponible) {
-    pastilla = `<span class="pastilla pastilla--agotado">Agotado</span>`;
-  } else if (tieneOpciones) {
-    // Con variantes el contador sería ambiguo (¿el rosa o el azul?),
-    // así que el botón siempre manda al modal y la cuenta va en la esquina.
-    pastilla = `<button type="button" class="pastilla" data-abrir-opciones="${esc(p.id)}">
-        ${ICONO_CARRITO}<span>${enCarrito ? "Agregar otro" : "Elegir"}</span>
-      </button>`;
-  } else if (enCarrito) {
-    const clave = claveSimple(p.id);
-    pastilla = `<div class="pastilla pastilla--contador">
-        <button type="button" data-card-menos="${esc(clave)}" aria-label="Quitar uno">−</button>
-        <span>${enCarrito}</span>
-        <button type="button" data-card-mas="${esc(clave)}" aria-label="Agregar uno">+</button>
-      </div>`;
-  } else {
-    pastilla = `<button type="button" class="pastilla" data-agregar-directo="${esc(p.id)}">
-        ${ICONO_CARRITO}<span>Agregar</span>
-      </button>`;
-  }
+  const botonComprar = !p.disponible
+    ? `<button type="button" class="comprar-card" disabled>Agotado</button>`
+    : tieneOpciones
+      ? `<button type="button" class="comprar-card" data-abrir-opciones="${esc(p.id)}">Comprar</button>`
+      : `<button type="button" class="comprar-card" data-agregar-directo="${esc(p.id)}">Comprar</button>`;
 
   const insignia = (tieneOpciones && enCarrito)
     ? `<span class="producto-insignia">${enCarrito}</span>` : "";
@@ -281,7 +264,6 @@ function productoCardHTML(p) {
       <div class="producto-media">
         ${imagen}
         ${insignia}
-        ${pastilla}
       </div>
       <div class="producto-info">
         ${categoria}
@@ -289,10 +271,7 @@ function productoCardHTML(p) {
         ${muestrasColor}
         <div class="producto-pie">
           <span class="producto-precio">${etiquetaPrecio}<i>/ ${esc(p.unidad)}</i></span>
-          <a href="${waLink(CONFIG.mensajeWhatsapp(p.nombre))}" target="_blank" rel="noopener"
-             class="btn-wa" title="Pedir solo este por WhatsApp" aria-label="Pedir solo ${esc(p.nombre)} por WhatsApp">
-            ${ICONO_WA}
-          </a>
+          ${botonComprar}
         </div>
       </div>
     </article>`;
