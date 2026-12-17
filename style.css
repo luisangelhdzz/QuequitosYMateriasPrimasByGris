@@ -902,7 +902,8 @@ section h2 { font-size:clamp(45px, 6vw, 54px); line-height:1.15; margin-bottom:0
 .referencias-track {
   display:flex;
   width:max-content;
-  animation:marcas-deslizar 36s linear infinite;
+  animation:marcas-deslizar 24s linear infinite;
+  will-change:transform;
 }
 .referencias-marquee:hover .referencias-track { animation-play-state:paused }
 
